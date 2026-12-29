@@ -3,6 +3,7 @@
  * Personal introduction with full-length photo and professional background
  */
 import { motion } from "framer-motion";
+import { t } from "@/i18n";
 
 export default function AboutSection() {
   return (
@@ -27,7 +28,7 @@ export default function AboutSection() {
               <div className="relative overflow-hidden rounded-2xl border border-[oklch(0.78_0.13_85)]/20">
                 <img
                   src={`${import.meta.env.BASE_URL}assets/9A5DD3F0-538E-482C-877C-D891F2AFFEEA_a1e077ec.png`}
-                  alt="Usama Mohamed"
+                  alt={t("Usama Mohamed")}
                   className="w-full h-auto object-cover"
                 />
               </div>
@@ -49,20 +50,16 @@ export default function AboutSection() {
               className="text-3xl md:text-4xl text-white mb-2"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              About Me
+              {t("About Me")}
             </h2>
             <p className="text-[oklch(0.72_0.16_200)] text-lg mb-6" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
-              Media Buyer & Digital Marketing Specialist
+              {t("Media Buyer & Digital Marketing Specialist")}
             </p>
             <p className="text-muted-foreground leading-relaxed text-base mb-4">
-              I'm Usama Mohamed, a Digital Marketing Specialist & Media Buyer with hands-on experience
-              in managing paid advertising campaigns across all major platforms. I specialize in
-              analyzing performance, optimizing budgets, and writing persuasive ad copy.
+              {t("I'm Usama Mohamed, a Digital Marketing Specialist & Media Buyer with hands-on experience in managing paid advertising campaigns across all major platforms. I specialize in analyzing performance, optimizing budgets, and writing persuasive ad copy.")}
             </p>
             <p className="text-muted-foreground leading-relaxed text-base mb-6">
-              I work across Meta, TikTok, Snapchat, Google, X (Twitter), LinkedIn, and any platform
-              that fits the campaign goals. My focus is on the Saudi and GCC markets, delivering
-              measurable results regardless of the platform.
+              {t("I work across Meta, TikTok, Snapchat, Google, X (Twitter), LinkedIn, and any platform that fits the campaign goals. My focus is on the Saudi and GCC markets, delivering measurable results regardless of the platform.")}
             </p>
 
             {/* Stats */}
@@ -73,7 +70,7 @@ export default function AboutSection() {
                 { number: "All Platforms", label: "Flexible" },
                 ].map((stat, i) => (
                 <motion.div
-                  key={`${stat.label}-${i}`}
+                  key={`${t(stat.label)}-${i}`}
                   className="glass-card rounded-lg p-3 text-center min-w-0"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -81,9 +78,9 @@ export default function AboutSection() {
                   transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
                 >
                   <div className="text-xl md:text-2xl font-bold text-[oklch(0.72_0.16_200)] leading-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                    {stat.number}
+                    {t(stat.number)}
                   </div>
-                  <div className="text-xs text-muted-foreground mt-1 leading-tight">{stat.label}</div>
+                  <div className="text-xs text-muted-foreground mt-1 leading-tight">{t(stat.label)}</div>
                 </motion.div>
               ))}
             </div>

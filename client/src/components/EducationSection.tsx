@@ -2,8 +2,9 @@
  * Education Section - Gulf Elegance Design
  */
 import { motion } from "framer-motion";
+import { localize, t } from "@/i18n";
 
-const education = [
+const education = localize([
   {
     institution: "Mansoura University",
     period: "2020 - 2021",
@@ -16,7 +17,7 @@ const education = [
     degree: "Postgraduate Diploma in Biochemistry",
     faculty: "Faculty of Science",
   },
-];
+]);
 
 export default function EducationSection() {
   return (
@@ -35,7 +36,7 @@ export default function EducationSection() {
             className="text-3xl md:text-4xl text-white mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Education
+            {t("Education")}
           </h2>
         </motion.div>
 

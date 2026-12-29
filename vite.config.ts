@@ -220,6 +220,12 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        en: path.resolve(import.meta.dirname, "client/index.html"),
+        ar: path.resolve(import.meta.dirname, "client/ar/index.html"),
+      },
+    },
   },
   server: {
     port: 3000,

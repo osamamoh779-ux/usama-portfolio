@@ -1,3 +1,5 @@
+import { localize } from "@/i18n";
+
 /**
  * Every client on the site lives here. To add one, copy an entry and edit it:
  * the filters, cards, client count and conversation total update by themselves.
@@ -39,7 +41,7 @@ export type ClientCase = {
   view?: "summer" | "homz" | "fashion" | "beauty";
 };
 
-export const sectors: { id: Sector; label: string }[] = [
+export const sectors: { id: Sector; label: string }[] = localize([
   { id: "medical", label: "Medical & Clinics" },
   { id: "legal", label: "Legal" },
   { id: "wellness", label: "Spa & Wellness" },
@@ -47,9 +49,9 @@ export const sectors: { id: Sector; label: string }[] = [
   { id: "events", label: "Events & Entertainment" },
   { id: "contracting", label: "Contracting & Building" },
   { id: "food", label: "Food" },
-];
+]);
 
-const allClients: ClientCase[] = [
+const allClients: ClientCase[] = localize([
   {
     id: "solis",
     logo: "solis.webp",
@@ -343,7 +345,7 @@ const allClients: ClientCase[] = [
     logo: "tfrd.webp",
     sector: "retail",
     market: "Kuwait",
-    name: "TF|RD Abaya — تفرّد",
+    name: "TF|RD Abaya",
     category: "Fashion / Abayas",
     scope: "WhatsApp messaging campaign",
     platforms: "Meta Ads",
@@ -498,7 +500,7 @@ const allClients: ClientCase[] = [
     view: "summer",
     sector: "events",
     market: "Saudi",
-    name: "Summer Fun — صيف المرح",
+    name: "Summer Fun",
     category: "Entertainment & Tourism",
     scope: "",
     platforms: "Meta, TikTok, Snapchat & Google",
@@ -951,7 +953,7 @@ const allClients: ClientCase[] = [
     period: "Meta Ads Manager · account total through Dec 29, 2026",
     prefix: "ibrahim-hammad",
   },
-];
+]);
 
 /** Shown first, strongest results at the top. */
 export const featured = [

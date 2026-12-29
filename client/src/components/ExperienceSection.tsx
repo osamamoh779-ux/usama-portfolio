@@ -5,8 +5,9 @@
  */
 import { motion } from "framer-motion";
 import { Briefcase, GraduationCap } from "lucide-react";
+import { localize, t } from "@/i18n";
 
-const experiences = [
+const experiences = localize([
   {
     role: "Media Buyer — Azzrk Digital Marketing Agency",
     period: "2023 - 2025",
@@ -53,7 +54,7 @@ const experiences = [
     ],
     icon: GraduationCap,
   },
-];
+]);
 
 export default function ExperienceSection() {
   return (
@@ -72,10 +73,10 @@ export default function ExperienceSection() {
             className="text-3xl md:text-4xl text-white mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Experience
+            {t("Experience")}
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            From scientific analysis to digital marketing performance — a unique professional journey.
+            {t("From scientific analysis to digital marketing performance — a unique professional journey.")}
           </p>
         </motion.div>
 

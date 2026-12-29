@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ClientCase, Metric } from "@/data/clients";
 import ClientLogo from "./ClientLogo";
+import { t } from "@/i18n";
 
 const asset = (name: string) =>
   `${import.meta.env.BASE_URL}assets/kuwait-egypt/${name}`;
@@ -62,7 +63,7 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
             <div>
               <ClientLogo client={activeCase} className="w-24 h-24 mb-4" />
               <p className="text-xs tracking-widest text-[oklch(0.72_0.16_200)] uppercase mb-2">
-                {activeCase.market} Market
+                {t(`${activeCase.market} Market`)}
               </p>
               <h3
                 className="text-3xl text-white"
@@ -77,13 +78,13 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
             <div className="grid sm:grid-cols-2 gap-4 text-sm">
               <div>
                 <span className="text-muted-foreground block text-xs uppercase tracking-wider mb-1">
-                  Platforms
+                  {t("Platforms")}
                 </span>
                 <span className="text-foreground">{activeCase.platforms}</span>
               </div>
               <div>
                 <span className="text-muted-foreground block text-xs uppercase tracking-wider mb-1">
-                  Scope
+                  {t("Scope")}
                 </span>
                 <span className="text-foreground">{activeCase.scope}</span>
               </div>
@@ -92,14 +93,14 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
           {activeCase.latest && (
             <>
               <p className="text-xs text-[oklch(0.85_0.12_85)] mb-4">
-                Latest results: {activeCase.latest.period}
+                {t("Latest results:")} {activeCase.latest.period}
               </p>
               <MetricGrid metrics={activeCase.latest.metrics} />
             </>
           )}
           {activeCase.period && (
             <p className="text-xs text-muted-foreground mb-4">
-              Reporting period: {activeCase.period}
+              {t("Reporting period:")} {activeCase.period}
             </p>
           )}
           {activeCase.summary && (
@@ -119,7 +120,7 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
                   key={fileName}
                   type="button"
                   aria-label={`Open ${activeCase.name} ${activeCase.evidenceLabels?.[index] ?? `evidence ${evidenceNumber}`}`}
-                  className="glass-card rounded-xl overflow-hidden group text-left"
+                  className="glass-card rounded-xl overflow-hidden group text-start"
                   onClick={() => {
                     setEvidenceZoom(false);
                     setSelectedEvidence(evidenceNumber);
@@ -136,7 +137,7 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <span className="absolute bottom-3 left-3 text-white text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       {activeCase.evidenceLabels?.[index] ??
-                        `View evidence ${evidenceNumber}`}
+                        `${t("View evidence")} ${evidenceNumber}`}
                     </span>
                   </div>
                 </motion.button>
@@ -171,13 +172,11 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
                     type="button"
                     onClick={() => setEvidenceZoom(!evidenceZoom)}
                     aria-label={
-                      evidenceZoom
-                        ? "Fit full screenshot"
-                        : "View screenshot at original size"
+                      evidenceZoom ? t("Fit full image") : t("Original size")
                     }
                     className="rounded-lg border border-white/30 px-3 py-2"
                   >
-                    {evidenceZoom ? "Fit full image" : "Original size"}
+                    {evidenceZoom ? t("Fit full image") : t("Original size")}
                   </button>
                   <a
                     href={asset(
@@ -187,7 +186,7 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
                     rel="noopener noreferrer"
                     className="underline"
                   >
-                    Open image
+                    {t("Open image")}
                   </a>
                 </div>
               </div>
@@ -206,7 +205,7 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
               </div>
               <button
                 type="button"
-                aria-label="Close evidence"
+                aria-label={t("Close")}
                 onClick={() => setSelectedEvidence(null)}
                 className="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/70 text-white text-xl hover:bg-black"
               >

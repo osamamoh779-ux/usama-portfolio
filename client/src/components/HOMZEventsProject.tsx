@@ -5,16 +5,17 @@
  */
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { localize, t } from "@/i18n";
 
 type Platform = "all" | "meta" | "creative";
 
-const platformTabs: { id: Platform; label: string; color: string }[] = [
+const platformTabs: { id: Platform; label: string; color: string }[] = localize([
   { id: "all", label: "All Screenshots", color: "text-[oklch(0.72_0.16_200)]" },
   { id: "meta", label: "Meta Ads", color: "text-[#1877F2]" },
   { id: "creative", label: "Ad Creatives", color: "text-[#FF0050]" },
-];
+]);
 
-const screenshots: { id: number; platform: Exclude<Platform, "all">; label: string }[] = [
+const screenshots: { id: number; platform: Exclude<Platform, "all">; label: string }[] = localize([
   { id: 1, platform: "meta", label: "Project Overview — Amr Hassan Concert" },
   { id: 2, platform: "meta", label: "Hard Results — 1,344 Conversations & CPA 1.39 EGP" },
   { id: 3, platform: "meta", label: "Ads Manager Results — Messaging Conversations" },
@@ -22,7 +23,7 @@ const screenshots: { id: number; platform: Exclude<Platform, "all">; label: stri
   { id: 5, platform: "meta", label: "Meta Performance Metrics — Engagement & CTR" },
   { id: 6, platform: "meta", label: "70% Lower Cost Than Peers" },
   { id: 7, platform: "meta", label: "Daily Results Breakdown" },
-];
+]);
 
 const screenshotUrls: Record<number, string> = {
   1: `${import.meta.env.BASE_URL}assets/page_07_02e25476.png`,
@@ -34,14 +35,14 @@ const screenshotUrls: Record<number, string> = {
   7: `${import.meta.env.BASE_URL}assets/page_14_a42e2c15.png`,
 };
 
-const metrics = [
+const metrics = localize([
   { value: "1,344", label: "Eligible Booked Conversations" },
   { value: "EGP 1.39", label: "Cost Per Conversation" },
   { value: "5.43%", label: "CTR" },
   { value: "70%", label: "Lower Cost Than Peers" },
   { value: "21,627", label: "Post Engagements" },
   { value: "EGP 0.14", label: "CPC" },
-];
+]);
 
 export default function HOMZEventsProject() {
   const [activePlatform, setActivePlatform] = useState<Platform>("all");
@@ -63,18 +64,17 @@ export default function HOMZEventsProject() {
       >
         <div className="inline-block px-4 py-1 rounded-full glass-card mb-6">
           <span className="text-[oklch(0.72_0.16_200)] text-sm font-medium tracking-wide">
-            CASE STUDY — EVENTS & BOOKING FUNNEL
+            {t("CASE STUDY — EVENTS & BOOKING FUNNEL")}
           </span>
         </div>
         <h3
           className="text-3xl md:text-4xl text-white mb-3"
           style={{ fontFamily: "'Playfair Display', serif" }}
         >
-          Amr Hassan Concert — <span className="text-[oklch(0.85_0.12_85)]">HOMZ Events</span>
+          {t("Amr Hassan Concert")} — <span className="text-[oklch(0.85_0.12_85)]">HOMZ Events</span>
         </h3>
         <p className="text-muted-foreground max-w-2xl mx-auto text-sm">
-          Media Buyer & Full-Funnel Automation Specialist — Complete ticket-selling campaign
-          via Messenger conversations with chatbot qualification for a major concert in Mansoura, Egypt.
+          {t("Media Buyer & Full-Funnel Automation Specialist — Complete ticket-selling campaign via Messenger conversations with chatbot qualification for a major concert in Mansoura, Egypt.")}
         </p>
       </motion.div>
 
@@ -139,7 +139,7 @@ export default function HOMZEventsProject() {
               <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                 <p className="text-white text-xs font-medium">{screenshot.label}</p>
                 <p className="text-[oklch(0.72_0.16_200)] text-[10px] mt-0.5 uppercase tracking-wider">
-                  {screenshot.platform === "meta" ? "Meta Ads" : "Ad Creative"}
+                  {screenshot.platform === "meta" ? t("Meta Ads") : t("Ad Creatives")}
                 </p>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function HOMZEventsProject() {
                 onClick={() => setSelectedScreenshot(null)}
                 className="absolute -top-10 right-0 text-white/70 hover:text-white text-sm flex items-center gap-2"
               >
-                ✕ Close
+                ✕ {t("Close")}
               </button>
               <img
                 src={screenshotUrls[selectedScreenshot]}

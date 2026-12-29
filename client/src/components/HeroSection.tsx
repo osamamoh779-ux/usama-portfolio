@@ -3,6 +3,8 @@
  * Dark background with teal/gold accents, premium media buyer portfolio
  */
 import { motion } from "framer-motion";
+import { t } from "@/i18n";
+import { whatsappUrl } from "@/data/contact";
 
 export default function HeroSection() {
   return (
@@ -34,7 +36,7 @@ export default function HeroSection() {
             <div className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-br from-[oklch(0.72_0.16_200)] to-[oklch(0.78_0.13_85)]">
               <img
                 src={`${import.meta.env.BASE_URL}assets/usama-portrait.webp`}
-                alt="Usama Mohamed"
+                alt={t("Usama Mohamed")}
                 width={444}
                 height={444}
                 className="w-full h-full rounded-full object-cover"
@@ -57,7 +59,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
         >
-          Portfolio
+          {t("Portfolio")}
         </motion.h1>
 
         <motion.p
@@ -70,7 +72,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: [0.23, 1, 0.32, 1] }}
         >
-          Usama Mohamed
+          {t("Usama Mohamed")}
         </motion.p>
 
         <motion.p
@@ -79,17 +81,10 @@ export default function HeroSection() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
-          Media Buyer | Digital Marketing Specialist
+          {t("Media Buyer | Digital Marketing Specialist")}
           <br />
           <span className="text-[oklch(0.72_0.16_200)]">
-            Kuwait, Saudi, GCC & Egypt
-          </span>
-          <span
-            lang="ar"
-            dir="rtl"
-            className="block mt-2 text-[oklch(0.85_0.12_85)] font-semibold"
-          >
-            ميديا باير · إعلانات ممولة وسبونسر
+            {t("Kuwait, Saudi, GCC & Egypt")}
           </span>
         </motion.p>
 
@@ -98,15 +93,15 @@ export default function HeroSection() {
             href="#projects"
             className="px-6 py-3 rounded-xl font-semibold bg-[oklch(0.72_0.16_200)] text-black hover:opacity-90 transition-opacity"
           >
-            See results
+            {t("See results")}
           </a>
           <a
-            href="https://wa.me/201013535608"
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="px-6 py-3 rounded-xl font-semibold border border-[oklch(0.78_0.13_85)]/60 text-[oklch(0.85_0.12_85)] hover:bg-white/5 transition-colors"
           >
-            WhatsApp
+            {t("WhatsApp")}
           </a>
         </div>
 
@@ -119,7 +114,7 @@ export default function HeroSection() {
         >
           <div className="w-px h-12 bg-gradient-to-b from-[oklch(0.78_0.13_85)] to-transparent" />
           <span className="text-xs text-muted-foreground tracking-widest uppercase">
-            Scroll
+            {t("Scroll")}
           </span>
         </motion.div>
       </div>

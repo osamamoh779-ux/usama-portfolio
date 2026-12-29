@@ -16,6 +16,7 @@ import ServicesSection from "@/components/ServicesSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { t } from "@/i18n";
 
 export default function Home() {
   const [showBackground, setShowBackground] = useState(false);
@@ -40,7 +41,9 @@ export default function Home() {
           onClick={() => setShowBackground(!showBackground)}
           className="px-6 py-3 rounded-xl font-semibold border border-[oklch(0.72_0.16_200)]/50 text-[oklch(0.72_0.16_200)] hover:bg-white/5 transition-colors"
         >
-          {showBackground ? "Hide" : "Show"} skills, experience &amp; education
+          {showBackground
+            ? t("Hide skills, experience & education")
+            : t("Show skills, experience & education")}
         </button>
       </div>
       {showBackground && (

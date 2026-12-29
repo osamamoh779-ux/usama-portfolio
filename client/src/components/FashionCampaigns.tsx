@@ -7,17 +7,18 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import GoogleAdsChart from "./GoogleAdsChart";
+import { localize, t } from "@/i18n";
 
 type Platform = "all" | "tiktok" | "meta" | "google";
 
-const platformTabs: { id: Platform; label: string; color: string }[] = [
+const platformTabs: { id: Platform; label: string; color: string }[] = localize([
   { id: "all", label: "All Platforms", color: "text-[oklch(0.72_0.16_200)]" },
   { id: "tiktok", label: "TikTok Ads", color: "text-[#FF0050]" },
   { id: "meta", label: "Meta Ads", color: "text-[#1877F2]" },
   { id: "google", label: "Google Ads", color: "text-[#4285F4]" },
-];
+]);
 
-const screenshots: { id: number; platform: Exclude<Platform, "all">; label: string }[] = [
+const screenshots: { id: number; platform: Exclude<Platform, "all">; label: string }[] = localize([
   { id: 1, platform: "tiktok", label: "TikTok — Abaya Campaigns (Noir Abaya)" },
   { id: 2, platform: "tiktok", label: "TikTok — Fashion Products Overview" },
   { id: 3, platform: "tiktok", label: "TikTok — CTR & Conversions" },
@@ -29,7 +30,7 @@ const screenshots: { id: number; platform: Exclude<Platform, "all">; label: stri
   { id: 9, platform: "tiktok", label: "TikTok — Noir Abaya Complete Overview" },
   { id: 10, platform: "tiktok", label: "TikTok — Noir Abaya Final Metrics (306K Impressions, 975 Conversions)" },
   { id: 11, platform: "google", label: "Google Ads — PMax Local Acquisition (KSA)" },
-];
+]);
 
 const screenshotUrls: Record<number, string> = {
   1: `${import.meta.env.BASE_URL}assets/page_19_bb4e44f3.png`,
@@ -45,7 +46,7 @@ const screenshotUrls: Record<number, string> = {
   11: `${import.meta.env.BASE_URL}assets/google_ads_page-1_2406289d.png`,
 };
 
-const metrics = [
+const metrics = localize([
   { value: "306,744", label: "Impressions", sub: "Noir Abaya" },
   { value: "975", label: "Conversions (Noir)", sub: "Noir Abaya" },
   { value: "1.22 SAR", label: "Cost/Conversion", sub: "Noir Abaya" },
@@ -54,7 +55,7 @@ const metrics = [
   { value: "22", label: "Conversions (Fashion)", sub: "Fashion Brands" },
   { value: "781", label: "Google Conversions", sub: "PMax KSA" },
   { value: "38.15%", label: "Google Conv. Rate", sub: "PMax KSA" },
-];
+]);
 
 export default function FashionCampaigns() {
   const [activePlatform, setActivePlatform] = useState<Platform>("all");
@@ -76,18 +77,17 @@ export default function FashionCampaigns() {
       >
         <div className="inline-block px-4 py-1 rounded-full glass-card mb-6">
           <span className="text-[oklch(0.72_0.16_200)] text-sm font-medium tracking-wide">
-            SAUDI FASHION & ACCESSORIES
+            {t("SAUDI FASHION & ACCESSORIES")}
           </span>
         </div>
         <h3
           className="text-3xl md:text-4xl text-white mb-3"
           style={{ fontFamily: "'Playfair Display', serif" }}
         >
-          Fashion Campaigns — <span className="text-[oklch(0.85_0.12_85)]">Noir Abaya & More</span>
+          {t("Fashion Campaigns")} — <span className="text-[oklch(0.85_0.12_85)]">{t("Noir Abaya & More")}</span>
         </h3>
         <p className="text-muted-foreground max-w-2xl mx-auto text-sm">
-          Multi-brand TikTok performance campaigns for Saudi fashion stores — abayas, shoes,
-          bags, and accessories. Targeting Saudi women with conversion-optimized ad sets.
+          {t("Multi-brand TikTok performance campaigns for Saudi fashion stores — abayas, shoes, bags, and accessories. Targeting Saudi women with conversion-optimized ad sets.")}
         </p>
       </motion.div>
 
@@ -141,9 +141,9 @@ export default function FashionCampaigns() {
             transition={{ duration: 0.4 }}
           >
         <GoogleAdsChart
-          title="Google Ads — PMax Local Acquisition (KSA)"
-          subtitle="Saudi Arabia · May 12 – May 18, 2024 · Performance Max · Budget 200 SAR/day"
-          data={[
+          title={t("Google Ads — PMax Local Acquisition (KSA)")}
+          subtitle={t("Saudi Arabia · May 12 – May 18, 2024 · Performance Max · Budget 200 SAR/day")}
+          data={localize([
             { label: "May 12", clicks: 230, conversions: 88 },
             { label: "May 13", clicks: 290, conversions: 112 },
             { label: "May 14", clicks: 265, conversions: 101 },
@@ -151,9 +151,9 @@ export default function FashionCampaigns() {
             { label: "May 16", clicks: 345, conversions: 132 },
             { label: "May 17", clicks: 300, conversions: 115 },
             { label: "May 18", clicks: 310, conversions: 114 },
-          ]}
-          metricName1="Clicks"
-          metricName2="Conversions (Directions)"
+          ])}
+          metricName1={t("Clicks")}
+          metricName2={t("Conversions (Directions)")}
         />
           </motion.div>
         )}
