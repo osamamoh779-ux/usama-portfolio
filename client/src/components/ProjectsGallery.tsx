@@ -3,6 +3,7 @@
  * Clients are defined in data/clients.ts.
  */
 import { useRef, useState } from "react";
+import { motion } from "framer-motion";
 import {
   clients,
   sectors,
@@ -103,7 +104,13 @@ export default function ProjectsGallery() {
     <section className="py-20 relative">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 gold-line" />
       <div className="container">
-        <div className="text-center mb-10">
+        <motion.div
+          className="text-center mb-10"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
           <h2
             className="text-4xl md:text-5xl text-white mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
@@ -115,7 +122,7 @@ export default function ProjectsGallery() {
             Paid media work across Kuwait, Saudi Arabia and Egypt. Pick a market
             or a sector, then open a client to see the numbers.
           </p>
-        </div>
+        </motion.div>
 
         <div
           className="flex flex-wrap justify-center gap-2 mb-4"
@@ -155,11 +162,15 @@ export default function ProjectsGallery() {
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-          {visible.map(client => {
+          {visible.map((client, index) => {
             const headline = client.latest?.metrics[0] ?? client.metrics[0];
             return (
-              <button
+              <motion.button
                 key={client.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: (index % 4) * 0.08 }}
                 type="button"
                 aria-expanded={active?.id === client.id}
                 onClick={() => open(client.id)}
@@ -188,7 +199,7 @@ export default function ProjectsGallery() {
                 <span className="text-xs text-muted-foreground">
                   {headline.label}
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>

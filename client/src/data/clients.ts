@@ -970,6 +970,5 @@ const rank = (client: ClientCase) => {
 
 /** Featured, then by conversations, then the order above; launches last. */
 export const clients = [...allClients].sort(
-  (a, b) =>
-    rank(a) - rank(b) || (b.conversations ?? 0) - (a.conversations ?? 0)
+  (a, b) => rank(a) - rank(b) || (b.conversations ?? 0) - (a.conversations ?? 0)
 );
