@@ -4,7 +4,8 @@
  */
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Languages, Menu, X } from "lucide-react";
+import { otherLanguage, t } from "@/i18n";
 
 const navLinks = [
   { label: "Results", href: "#projects" },
@@ -43,7 +44,7 @@ export default function Navbar() {
             className="text-white font-semibold hidden sm:block"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Usama Mohamed
+            {t("Usama Mohamed")}
           </span>
         </a>
 
@@ -55,18 +56,31 @@ export default function Navbar() {
               href={link.href}
               className="text-sm text-muted-foreground hover:text-[oklch(0.72_0.16_200)] transition-colors"
             >
-              {link.label}
+              {t(link.label)}
             </a>
           ))}
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          className="md:hidden text-white"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-4">
+          <a
+            href={otherLanguage.href}
+            lang={otherLanguage.lang}
+            hrefLang={otherLanguage.lang}
+            className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border border-[oklch(0.78_0.13_85)]/60 text-[oklch(0.85_0.12_85)] hover:bg-white/5 transition-colors"
+          >
+            <Languages size={16} aria-hidden="true" />
+            {otherLanguage.label}
+          </a>
+          {/* Mobile toggle */}
+          <button
+            className="md:hidden text-white"
+            aria-label={t("Menu")}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(!mobileOpen)}
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -87,7 +101,7 @@ export default function Navbar() {
                   className="text-foreground hover:text-[oklch(0.72_0.16_200)] transition-colors"
                   onClick={() => setMobileOpen(false)}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </a>
               ))}
             </div>

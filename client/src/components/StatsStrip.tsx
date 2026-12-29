@@ -1,6 +1,7 @@
 /** Headline numbers under the hero. Everything is derived from data/clients.ts. */
 import { motion } from "framer-motion";
 import { clients, sectors } from "@/data/clients";
+import { t } from "@/i18n";
 
 const conversations = clients.reduce(
   (total, client) => total + (client.conversations ?? 0),
@@ -16,7 +17,7 @@ const stats = [
   {
     value: String(clients.length),
     label: "Clients & brands",
-    sublabel: `Across ${sectors.length} sectors`,
+    sublabel: t("Across 7 sectors").replace("7", String(sectors.length)),
   },
   { value: "3", label: "Markets", sublabel: "Kuwait · Saudi · Egypt" },
   {
@@ -28,11 +29,11 @@ const stats = [
 
 export default function StatsStrip() {
   return (
-    <section className="py-12" aria-label="Key numbers">
+    <section className="py-12" aria-label={t("Key numbers")}>
       <div className="container grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((stat, index) => (
           <motion.div
-            key={stat.label}
+            key={t(stat.label)}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -45,8 +46,10 @@ export default function StatsStrip() {
             >
               {stat.value}
             </div>
-            <div className="text-sm text-white mt-1">{stat.label}</div>
-            <div className="text-xs text-muted-foreground">{stat.sublabel}</div>
+            <div className="text-sm text-white mt-1">{t(stat.label)}</div>
+            <div className="text-xs text-muted-foreground">
+              {t(stat.sublabel)}
+            </div>
           </motion.div>
         ))}
       </div>

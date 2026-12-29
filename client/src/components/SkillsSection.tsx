@@ -4,8 +4,9 @@
  * Updated: All platforms (Meta, TikTok, Snapchat, Google, X, LinkedIn)
  */
 import { motion } from "framer-motion";
+import { localize, t } from "@/i18n";
 
-const skills = [
+const skills = localize([
   { name: "Campaign Strategy", level: 5 },
   { name: "Audience Targeting", level: 5 },
   { name: "Campaign Optimization", level: 5 },
@@ -14,16 +15,16 @@ const skills = [
   { name: "Data Analysis", level: 4 },
   { name: "Ad Copywriting", level: 4 },
   { name: "Budget Scaling", level: 4 },
-];
+]);
 
-const platforms = [
+const platforms = localize([
   { name: "Meta (Facebook/Instagram)", color: "bg-[#1877F2]", icon: "M" },
   { name: "TikTok", color: "bg-black border border-gray-700", icon: "T" },
   { name: "Snapchat", color: "bg-[#FFFC00] text-black", icon: "S" },
   { name: "Google", color: "bg-[#4285F4]", icon: "G" },
   { name: "X (Twitter)", color: "bg-black border border-gray-700", icon: "X" },
   { name: "LinkedIn", color: "bg-[#0A66C2]", icon: "in" },
-];
+]);
 
 export default function SkillsSection() {
   return (
@@ -42,11 +43,10 @@ export default function SkillsSection() {
             className="text-3xl md:text-4xl text-white mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Skills & Expertise
+            {t("Skills & Expertise")}
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Performance-driven campaigns through data analysis, structured planning,
-            and continuous optimization across all platforms.
+            {t("Performance-driven campaigns through data analysis, structured planning, and continuous optimization across all platforms.")}
           </p>
         </motion.div>
 
@@ -97,10 +97,10 @@ export default function SkillsSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <p className="text-[oklch(0.78_0.13_85)] text-lg mb-6 min-w-0" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-              Platforms I Work On
+              {t("Platforms I Work On")}
             </p>
             <p className="text-muted-foreground text-sm mb-6">
-              I work on any platform that fits the campaign objectives — not limited to specific ones.
+              {t("I work on any platform that fits the campaign objectives — not limited to specific ones.")}
             </p>
             <div className="grid grid-cols-2 gap-3">
               {platforms.map((platform, i) => (

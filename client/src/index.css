@@ -170,3 +170,18 @@
 [data-manus] {
   display: none !important;
 }
+
+/* Arabic: the display fonts have no Arabic letters, and tracking breaks joins. */
+html[lang="ar"] [style*="Playfair"] {
+  font-family: 'Cairo', sans-serif !important;
+  font-style: normal !important;
+  line-height: 1.35;
+}
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+/* Figures keep their own reading order inside right-to-left text. */
+html[lang="ar"] [style*="Space Grotesk"] {
+  font-family: 'Space Grotesk', 'Cairo', sans-serif !important;
+  unicode-bidi: isolate;
+}

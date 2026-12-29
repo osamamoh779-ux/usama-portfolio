@@ -7,18 +7,19 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import GoogleAdsChart from "./GoogleAdsChart";
+import { localize, t } from "@/i18n";
 
 type Platform = "all" | "tiktok" | "meta" | "cart" | "google";
 
-const platformTabs: { id: Platform; label: string; color: string }[] = [
+const platformTabs: { id: Platform; label: string; color: string }[] = localize([
   { id: "all", label: "All Platforms", color: "text-[oklch(0.72_0.16_200)]" },
   { id: "tiktok", label: "TikTok Ads", color: "text-[#FF0050]" },
   { id: "meta", label: "Meta Ads", color: "text-[#1877F2]" },
   { id: "cart", label: "Cart Recovery", color: "text-[oklch(0.78_0.13_85)]" },
   { id: "google", label: "Google Ads", color: "text-[#4285F4]" },
-];
+]);
 
-const screenshots: { id: number; platform: Exclude<Platform, "all">; label: string }[] = [
+const screenshots: { id: number; platform: Exclude<Platform, "all">; label: string }[] = localize([
   { id: 1, platform: "tiktok", label: "TikTok — Glowy Skin Campaigns" },
   { id: 2, platform: "tiktok", label: "TikTok — Glowy Skin Full Results (541K Impressions)" },
   { id: 3, platform: "tiktok", label: "TikTok — Glowy Skin Detailed Metrics" },
@@ -27,7 +28,7 @@ const screenshots: { id: number; platform: Exclude<Platform, "all">; label: stri
   { id: 6, platform: "meta", label: "Meta Ads — Checkout & Payment Flow" },
   { id: 7, platform: "google", label: "Google Ads — PMax E-commerce Sales (Saudi)" },
   { id: 8, platform: "google", label: "Google Ads — Gulf Store Mobile Overview" },
-];
+]);
 
 const screenshotUrls: Record<number, string> = {
   1: `${import.meta.env.BASE_URL}assets/page_17_1ed420b5.png`,
@@ -40,7 +41,7 @@ const screenshotUrls: Record<number, string> = {
   8: `${import.meta.env.BASE_URL}assets/google_ads_page-6_c5254205.png`,
 };
 
-const metrics = [
+const metrics = localize([
   { value: "541,425", label: "Impressions", sub: "Glowy Skin" },
   { value: "6,054", label: "Clicks", sub: "Glowy Skin" },
   { value: "0.38 SAR", label: "CPC", sub: "Glowy Skin" },
@@ -49,7 +50,7 @@ const metrics = [
   { value: "1,086", label: "Landing Views", sub: "Beauty" },
   { value: "4.3", label: "ROAS", sub: "Google Ads" },
   { value: "212", label: "Conversions", sub: "Google Ads" },
-];
+]);
 
 export default function BeautyEcommerce() {
   const [activePlatform, setActivePlatform] = useState<Platform>("all");
@@ -71,18 +72,17 @@ export default function BeautyEcommerce() {
       >
         <div className="inline-block px-4 py-1 rounded-full glass-card mb-6">
           <span className="text-[oklch(0.72_0.16_200)] text-sm font-medium tracking-wide">
-            BEAUTY & E-COMMERCE — SAUDI MARKET
+            {t("BEAUTY & E-COMMERCE — SAUDI MARKET")}
           </span>
         </div>
         <h3
           className="text-3xl md:text-4xl text-white mb-3"
           style={{ fontFamily: "'Playfair Display', serif" }}
         >
-          Beauty & E-commerce — <span className="text-[oklch(0.85_0.12_85)]">Saudi Campaigns</span>
+          {t("Beauty & E-commerce")} — <span className="text-[oklch(0.85_0.12_85)]">{t("Saudi Campaigns")}</span>
         </h3>
         <p className="text-muted-foreground max-w-2xl mx-auto text-sm">
-          TikTok and Meta performance campaigns for beauty brands and e-commerce stores in Saudi Arabia.
-          Focus on conversion funnels, cart recovery, and scalable ad spend.
+          {t("TikTok and Meta performance campaigns for beauty brands and e-commerce stores in Saudi Arabia. Focus on conversion funnels, cart recovery, and scalable ad spend.")}
         </p>
       </motion.div>
 
@@ -136,18 +136,18 @@ export default function BeautyEcommerce() {
             transition={{ duration: 0.4 }}
           >
         <GoogleAdsChart
-          title="Google Ads — PMax E-commerce Sales (Gulf Store)"
-          subtitle="Saudi Arabia · Jul 5 – Aug 4, 2026 · Performance Max · ROAS 4.3"
-          data={[
+          title={t("Google Ads — PMax E-commerce Sales (Gulf Store)")}
+          subtitle={t("Saudi Arabia · Jul 5 – Aug 4, 2026 · Performance Max · ROAS 4.3")}
+          data={localize([
             { label: "Jul 5-11", clicks: 620, conversions: 24 },
             { label: "Jul 12-18", clicks: 1180, conversions: 46 },
             { label: "Jul 19-25", clicks: 1560, conversions: 60 },
             { label: "Jul 26", clicks: 1310, conversions: 64 },
             { label: "Jul 27 - Aug 2", clicks: 2410, conversions: 92 },
             { label: "Aug 3-4", clicks: 3030, conversions: 120 },
-          ]}
-          metricName1="Clicks"
-          metricName2="Purchases"
+          ])}
+          metricName1={t("Clicks")}
+          metricName2={t("Purchases")}
         />
           </motion.div>
         )}

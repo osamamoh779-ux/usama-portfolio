@@ -4,6 +4,8 @@
  */
 import { motion } from "framer-motion";
 import { Linkedin, MessageCircle, Mail } from "lucide-react";
+import { t } from "@/i18n";
+import { whatsappUrl } from "@/data/contact";
 
 export default function ContactSection() {
   return (
@@ -20,18 +22,17 @@ export default function ContactSection() {
         >
           <div className="inline-block px-4 py-1 rounded-full glass-card mb-6">
             <span className="text-[oklch(0.78_0.13_85)] text-sm font-medium tracking-wide">
-              LET&apos;S WORK TOGETHER
+              {t("LET'S WORK TOGETHER")}
             </span>
           </div>
           <h2
             className="text-3xl md:text-4xl text-white mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            Ready to Scale Your Campaigns?
+            {t("Ready to Scale Your Campaigns?")}
           </h2>
           <p className="text-muted-foreground mb-10">
-            I turn every Saudi Riyal into measurable results. Let&apos;s discuss
-            your next campaign.
+            {t("I turn every Saudi Riyal into measurable results. Let's discuss your next campaign.")}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -42,23 +43,23 @@ export default function ContactSection() {
               className="glass-card rounded-lg px-8 py-4 flex items-center gap-3 text-white font-medium hover:border-[oklch(0.72_0.16_200)]/50 transition-all duration-300 teal-glow"
             >
               <Linkedin className="w-5 h-5 text-[oklch(0.72_0.16_200)]" />
-              Connect on LinkedIn
+              {t("Connect on LinkedIn")}
             </a>
             <a
-              href="https://wa.me/201013535608"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="glass-card rounded-lg px-8 py-4 flex items-center gap-3 text-white font-medium hover:border-[oklch(0.78_0.13_85)]/50 transition-all duration-300"
             >
               <MessageCircle className="w-5 h-5 text-[oklch(0.78_0.13_85)]" />
-              WhatsApp
+              {t("WhatsApp")}
             </a>
             <a
               href="mailto:osamamoh779@gmail.com"
               className="glass-card rounded-lg px-8 py-4 flex items-center gap-3 text-white font-medium hover:border-[oklch(0.72_0.16_200)]/30 transition-all duration-300"
             >
               <Mail className="w-5 h-5 text-muted-foreground" />
-              Email
+              {t("Email")}
             </a>
           </div>
         </motion.div>

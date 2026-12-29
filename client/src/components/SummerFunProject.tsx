@@ -5,19 +5,20 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import GoogleAdsChart from "./GoogleAdsChart";
+import { localize, t } from "@/i18n";
 
 type Platform = "all" | "meta" | "tiktok" | "snapchat" | "google" | "business";
 
-const platformTabs: { id: Platform; label: string; color: string }[] = [
+const platformTabs: { id: Platform; label: string; color: string }[] = localize([
   { id: "all", label: "All Platforms", color: "text-[oklch(0.72_0.16_200)]" },
   { id: "meta", label: "Meta Ads", color: "text-[#1877F2]" },
   { id: "tiktok", label: "TikTok Ads", color: "text-[#FF0050]" },
   { id: "snapchat", label: "Snapchat Ads", color: "text-[#FFFC00]" },
   { id: "google", label: "Google Ads", color: "text-[#4285F4]" },
   { id: "business", label: "Google Business", color: "text-[#34A853]" },
-];
+]);
 
-const screenshots: { id: number; platform: Exclude<Platform, "all">; label: string }[] = [
+const screenshots: { id: number; platform: Exclude<Platform, "all">; label: string }[] = localize([
   { id: 1, platform: "meta", label: "Meta Campaigns Overview" },
   { id: 2, platform: "meta", label: "Meta Performance Metrics" },
   { id: 3, platform: "tiktok", label: "TikTok Campaigns List" },
@@ -36,7 +37,7 @@ const screenshots: { id: number; platform: Exclude<Platform, "all">; label: stri
   { id: 16, platform: "google", label: "Google Ads — Campaign Results" },
   { id: 17, platform: "google", label: "Google Ads — Performance Chart" },
   { id: 18, platform: "google", label: "Google Ads — Account Overview" },
-];
+]);
 
 const screenshotUrls: Record<number, string> = {
   1: `${import.meta.env.BASE_URL}assets/screenshot_01_5707affe.png`,
@@ -59,7 +60,7 @@ const screenshotUrls: Record<number, string> = {
   18: `${import.meta.env.BASE_URL}assets/google_ads_page-5_34217fd9.png`,
 };
 
-const metrics = [
+const metrics = localize([
   { value: "3,175 SAR", label: "Total Meta Spend", sublabel: "25 Campaigns" },
   { value: "177,541", label: "Meta Reach", sublabel: "Unique Users" },
   { value: "4,042 SAR", label: "TikTok Spend", sublabel: "33 Campaigns" },
@@ -68,7 +69,7 @@ const metrics = [
   { value: "649", label: "Google Reviews", sublabel: "4.3 ★ Rating" },
   { value: "2.2K", label: "Google Ads Clicks", sublabel: "5.89% CTR" },
   { value: "884 SAR", label: "Google Ads Cost", sublabel: "Riyal 0.40 Avg. CPC" },
-];
+]);
 
 export default function SummerFunProject() {
   const [activePlatform, setActivePlatform] = useState<Platform>("all");
@@ -93,20 +94,17 @@ export default function SummerFunProject() {
         >
           <div className="inline-block px-4 py-1 rounded-full glass-card mb-6">
             <span className="text-[oklch(0.72_0.16_200)] text-sm font-medium tracking-wide">
-              CASE STUDY — SAUDI MARKET
+              {t("CASE STUDY — SAUDI MARKET")}
             </span>
           </div>
           <h2
             className="text-4xl md:text-5xl text-white mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
-            صيف المرح{" "}
-            <span className="text-[oklch(0.72_0.16_200)]">Summer Fun</span>
+            <span className="text-[oklch(0.72_0.16_200)]">{t("Summer Fun")}</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-base">
-            A complete multi-platform paid media execution for a Saudi entertainment brand,
-            managing campaigns across Meta, TikTok, Snapchat, and Google to drive awareness,
-            engagement, messaging conversions, and local digital reputation.
+            {t("A complete multi-platform paid media execution for a Saudi entertainment brand, managing campaigns across Meta, TikTok, Snapchat, and Google to drive awareness, engagement, messaging conversions, and local digital reputation.")}
           </p>
         </motion.div>
 
@@ -129,10 +127,10 @@ export default function SummerFunProject() {
               className="text-2xl md:text-3xl text-white"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
-              Summer Fun Brand — Jeddah, Saudi Arabia
+              {t("Summer Fun Brand — Jeddah, Saudi Arabia")}
             </h3>
             <p className="text-[oklch(0.78_0.13_85)] mt-2">
-              Multi-Platform Digital Marketing | Entertainment & Family Destination
+              {t("Multi-Platform Digital Marketing | Entertainment & Family Destination")}
             </p>
           </div>
         </motion.div>
@@ -187,18 +185,18 @@ export default function SummerFunProject() {
               transition={{ duration: 0.4 }}
             >
           <GoogleAdsChart
-            title="Google Ads — Local Acquisition Campaign"
-            subtitle="Saudi Arabia · Jul 1 – Aug 10, 2026 · Performance Max"
-            data={[
+            title={t("Google Ads — Local Acquisition Campaign")}
+            subtitle={t("Saudi Arabia · Jul 1 – Aug 10, 2026 · Performance Max")}
+            data={localize([
               { label: "Jul 1-10", clicks: 120, conversions: 58 },
               { label: "Jul 11-20", clicks: 210, conversions: 102 },
               { label: "Jul 21-27", clicks: 380, conversions: 185 },
               { label: "Jul 28-31", clicks: 620, conversions: 302 },
               { label: "Aug 1-3", clicks: 2124, conversions: 1050 },
               { label: "Aug 4-10", clicks: 746, conversions: 353 },
-            ]}
-            metricName1="Clicks"
-            metricName2="Local Actions (Directions)"
+            ])}
+            metricName1={t("Clicks")}
+            metricName2={t("Local Actions (Directions)")}
           />
             </motion.div>
           )}

@@ -4,6 +4,8 @@
  * LinkedIn + WhatsApp contact links added
  */
 import { Linkedin, MessageCircle } from "lucide-react";
+import { t } from "@/i18n";
+import { whatsappUrl } from "@/data/contact";
 
 export default function Footer() {
   return (
@@ -17,10 +19,10 @@ export default function Footer() {
           className="w-12 h-12 mx-auto mb-6 opacity-60"
         />
         <p className="text-muted-foreground text-sm mb-2">
-          Usama Mohamed — Media Buyer & Digital Marketing Specialist
+          {t("Usama Mohamed — Media Buyer & Digital Marketing Specialist")}
         </p>
         <p className="text-muted-foreground text-xs mb-8">
-          Focused on Saudi & GCC Markets
+          {t("Focused on Saudi & GCC Markets")}
         </p>
 
         {/* Contact links */}
@@ -32,16 +34,16 @@ export default function Footer() {
             className="glass-card rounded-lg px-5 py-3 flex items-center gap-2 text-sm text-muted-foreground hover:text-[oklch(0.72_0.16_200)] hover:border-[oklch(0.72_0.16_200)]/30 transition-all duration-300"
           >
             <Linkedin className="w-4 h-4" />
-            LinkedIn
+            {t("LinkedIn")}
           </a>
           <a
-            href="https://wa.me/201013535608"
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="glass-card rounded-lg px-5 py-3 flex items-center gap-2 text-sm text-muted-foreground hover:text-[oklch(0.78_0.13_85)] hover:border-[oklch(0.78_0.13_85)]/30 transition-all duration-300"
           >
             <MessageCircle className="w-4 h-4" />
-            WhatsApp
+            {t("WhatsApp")}
           </a>
         </div>
 
@@ -52,7 +54,7 @@ export default function Footer() {
               key={platform}
               className="text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors"
             >
-              {platform}
+              {t(platform)}
             </span>
           ))}
         </div>
