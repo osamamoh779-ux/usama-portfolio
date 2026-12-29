@@ -3,6 +3,7 @@
  * Gulf Elegance Design: Dark luxury with teal/gold accents
  * Focused on Saudi & GCC markets
  */
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import StatsStrip from "@/components/StatsStrip";
@@ -17,6 +18,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 export default function Home() {
+  const [showBackground, setShowBackground] = useState(false);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
@@ -31,15 +33,23 @@ export default function Home() {
       <div id="about">
         <AboutSection />
       </div>
-      <div id="skills">
-        <SkillsSection />
+      <div className="text-center pb-16">
+        <button
+          type="button"
+          aria-expanded={showBackground}
+          onClick={() => setShowBackground(!showBackground)}
+          className="px-6 py-3 rounded-xl font-semibold border border-[oklch(0.72_0.16_200)]/50 text-[oklch(0.72_0.16_200)] hover:bg-white/5 transition-colors"
+        >
+          {showBackground ? "Hide" : "Show"} skills, experience &amp; education
+        </button>
       </div>
-      <div id="experience">
-        <ExperienceSection />
-      </div>
-      <div id="education">
-        <EducationSection />
-      </div>
+      {showBackground && (
+        <>
+          <SkillsSection />
+          <ExperienceSection />
+          <EducationSection />
+        </>
+      )}
       <div id="contact">
         <ContactSection />
       </div>

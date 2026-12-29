@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-10">
       {/* Background */}
       <div className="absolute inset-0">
         <img
@@ -28,12 +28,26 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
         >
-          {/* Logo */}
-          <img
-            src={`${import.meta.env.BASE_URL}assets/logo-um_dee3d394.png`}
-            alt="UM Logo"
-            className="w-20 h-20 mx-auto mb-6 opacity-90"
-          />
+          {/* Portrait with the UM logo as a badge */}
+          <div className="relative w-40 h-40 md:w-52 md:h-52 mx-auto mb-8">
+            <div className="absolute -inset-3 rounded-full bg-gradient-to-br from-[oklch(0.72_0.16_200)]/35 to-[oklch(0.78_0.13_85)]/25 blur-2xl" />
+            <div className="relative w-full h-full rounded-full p-[3px] bg-gradient-to-br from-[oklch(0.72_0.16_200)] to-[oklch(0.78_0.13_85)]">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/usama-portrait.webp`}
+                alt="Usama Mohamed"
+                width={444}
+                height={444}
+                className="w-full h-full rounded-full object-cover"
+              />
+            </div>
+            <div className="absolute -bottom-1 -right-1 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[oklch(0.12_0.01_260)] border border-[oklch(0.78_0.13_85)]/50 flex items-center justify-center">
+              <img
+                src={`${import.meta.env.BASE_URL}assets/logo-um_dee3d394.png`}
+                alt="UM Logo"
+                className="w-8 h-8 md:w-9 md:h-9"
+              />
+            </div>
+          </div>
         </motion.div>
 
         <motion.h1
@@ -48,7 +62,10 @@ export default function HeroSection() {
 
         <motion.p
           className="text-xl md:text-2xl text-[oklch(0.78_0.13_85)] mb-2"
-          style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: "italic",
+          }}
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: [0.23, 1, 0.32, 1] }}
@@ -66,6 +83,13 @@ export default function HeroSection() {
           <br />
           <span className="text-[oklch(0.72_0.16_200)]">
             Kuwait, Saudi, GCC & Egypt
+          </span>
+          <span
+            lang="ar"
+            dir="rtl"
+            className="block mt-2 text-[oklch(0.85_0.12_85)] font-semibold"
+          >
+            ميديا باير · إعلانات ممولة وسبونسر
           </span>
         </motion.p>
 

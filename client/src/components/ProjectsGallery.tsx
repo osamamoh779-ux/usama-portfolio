@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   clients,
+  featured,
   sectors,
   type ClientCase,
   type Market,
@@ -13,6 +14,7 @@ import {
 } from "@/data/clients";
 import CaseStudyDetail, { MetricGrid } from "./CaseStudyDetail";
 import ClientLogo from "./ClientLogo";
+import { whatsappUrl } from "@/data/contact";
 import SummerFunProject from "./SummerFunProject";
 import HOMZEventsProject from "./HOMZEventsProject";
 import FashionCampaigns from "./FashionCampaigns";
@@ -73,12 +75,17 @@ export default function ProjectsGallery() {
   const [market, setMarket] = useState<Market | null>(null);
   const [sector, setSector] = useState<Sector | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const detailRef = useRef<HTMLDivElement>(null);
 
   const inMarket = (client: ClientCase) => !market || client.market === market;
-  const visible = clients.filter(
+  const matching = clients.filter(
     client => inMarket(client) && (!sector || client.sector === sector)
   );
+  // Without a filter, start with the strongest clients only.
+  const canToggle = !market && !sector;
+  const visible =
+    canToggle && !showAll ? matching.slice(0, featured.length) : matching;
   const visibleSectors = sectors.filter(item =>
     clients.some(client => inMarket(client) && client.sector === item.id)
   );
@@ -119,8 +126,8 @@ export default function ProjectsGallery() {
             <span className="text-[oklch(0.85_0.12_85)]">Results</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-base">
-            Paid media work across Kuwait, Saudi Arabia and Egypt. Pick a market
-            or a sector, then open a client to see the numbers.
+            A selection of my strongest results. Open a client to see the
+            numbers, or pick your market and sector.
           </p>
         </motion.div>
 
@@ -204,9 +211,56 @@ export default function ProjectsGallery() {
           })}
         </div>
 
-        <div ref={detailRef} className="scroll-mt-20 pt-10">
-          {active && <ClientDetail key={active.id} client={active} />}
+        {canToggle && (
+          <div className="text-center mt-8">
+            <button
+              type="button"
+              aria-expanded={showAll}
+              onClick={() => {
+                setShowAll(!showAll);
+                setActiveId(null);
+              }}
+              className="px-6 py-3 rounded-xl font-semibold border border-[oklch(0.72_0.16_200)]/50 text-[oklch(0.72_0.16_200)] hover:bg-white/5 transition-colors"
+            >
+              {showAll
+                ? "Show top clients only"
+                : `Show all ${clients.length} clients`}
+            </button>
+          </div>
+        )}
+
+        <div ref={detailRef} className="scroll-mt-20">
+          {active && (
+            <div className="pt-10">
+              <ClientDetail key={active.id} client={active} />
+            </div>
+          )}
         </div>
+
+        <motion.div
+          className="glass-card teal-glow rounded-2xl mt-10 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div>
+            <p className="text-white text-xl font-semibold">
+              Want results like these for your business?
+            </p>
+            <p className="text-muted-foreground mt-1">
+              Send me your business and goal. I&apos;ll tell you where to start.
+            </p>
+          </div>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-[oklch(0.72_0.16_200)] to-[oklch(0.78_0.13_85)] text-[oklch(0.14_0.05_250)] hover:opacity-90 transition-opacity"
+          >
+            Message me on WhatsApp
+          </a>
+        </motion.div>
       </div>
     </section>
   );

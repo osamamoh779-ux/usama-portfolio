@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://osamamoh779-ux.github.io/usama-portfolio/sitemap.xml
