@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ClientCase, Metric } from "@/data/clients";
+import ClientLogo from "./ClientLogo";
 
 const asset = (name: string) =>
   `${import.meta.env.BASE_URL}assets/kuwait-egypt/${name}`;
@@ -59,13 +60,7 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
         <div className="glass-card rounded-2xl p-6 md:p-8 mb-10">
           <div className="grid md:grid-cols-[1fr_2fr] gap-6 mb-8">
             <div>
-              {activeCase.logo && (
-                <img
-                  src={asset(activeCase.logo)}
-                  alt={`${activeCase.name} logo`}
-                  className="w-24 h-24 object-contain rounded-xl bg-white p-2 mb-4"
-                />
-              )}
+              <ClientLogo client={activeCase} className="w-24 h-24 mb-4" />
               <p className="text-xs tracking-widest text-[oklch(0.72_0.16_200)] uppercase mb-2">
                 {activeCase.market} Market
               </p>
@@ -113,7 +108,9 @@ export default function CaseStudyDetail({ client }: { client: ClientCase }) {
             </p>
           )}
           <MetricGrid metrics={activeCase.metrics} />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            className={`grid grid-cols-1 gap-6 ${activeCase.evidenceCount > 1 ? "md:grid-cols-2" : ""}`}
+          >
             {Array.from({ length: activeCase.evidenceCount }, (_, index) => {
               const evidenceNumber = index + 1;
               const fileName = `${activeCase.prefix}-${evidenceNumber}.${activeCase.extension ?? "png"}`;

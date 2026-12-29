@@ -25,6 +25,7 @@ export type ClientCase = {
   /** Number of screenshots named `${prefix}-1`, `${prefix}-2`... in assets/kuwait-egypt */
   evidenceCount: number;
   prefix: string;
+  /** File name in assets/logos */
   logo?: string;
   extension?: string;
   period?: string;
@@ -48,9 +49,10 @@ export const sectors: { id: Sector; label: string }[] = [
   { id: "food", label: "Food" },
 ];
 
-export const clients: ClientCase[] = [
+const allClients: ClientCase[] = [
   {
     id: "solis",
+    logo: "solis.webp",
     sector: "wellness",
     market: "Saudi",
     name: "Solis Spa",
@@ -72,11 +74,14 @@ export const clients: ClientCase[] = [
       },
       { value: "27,980", label: "Meta impressions", sublabel: "12,102 reach" },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "solis",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "opera",
+    logo: "opera.webp",
     sector: "medical",
     market: "Egypt",
     name: "Opera Clinics",
@@ -90,24 +95,27 @@ export const clients: ClientCase[] = [
       {
         value: "2,238",
         label: "Messaging conversations",
-        sublabel: "EGP 106,286.93 spend",
+        sublabel: "EGP 106,345.23 spend",
       },
       {
-        value: "EGP 47.49",
+        value: "EGP 47.52",
         label: "Blended cost / conversation",
         sublabel: "Total spend ÷ conversations",
       },
       {
-        value: "1,014,511",
+        value: "1,015,092",
         label: "Meta impressions",
         sublabel: "14 campaigns",
       },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "opera",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "cedar",
+    logo: "cedar.webp",
     sector: "medical",
     market: "Kuwait",
     name: "Cedar Clinic",
@@ -130,11 +138,14 @@ export const clients: ClientCase[] = [
       },
       { value: "446,352", label: "Meta impressions", sublabel: "16 campaigns" },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "cedar",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "liberty-jahra",
+    logo: "liberty.webp",
     sector: "medical",
     market: "Kuwait",
     name: "Liberty Dental Jahra",
@@ -147,20 +158,23 @@ export const clients: ClientCase[] = [
       {
         value: "260",
         label: "Messaging conversations",
-        sublabel: "$1,003.48 spend",
+        sublabel: "$1,004.06 spend",
       },
       {
         value: "$3.86",
         label: "Blended cost / conversation",
         sublabel: "Total spend ÷ conversations",
       },
-      { value: "143,195", label: "Meta impressions", sublabel: "3 campaigns" },
+      { value: "143,286", label: "Meta impressions", sublabel: "3 campaigns" },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "liberty-jahra",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "liberty-farwaniya",
+    logo: "liberty.webp",
     sector: "medical",
     market: "Kuwait",
     name: "Liberty Dental Farwaniya",
@@ -173,20 +187,23 @@ export const clients: ClientCase[] = [
       {
         value: "146",
         label: "Messaging conversations",
-        sublabel: "$636.06 spend",
+        sublabel: "$636.54 spend",
       },
       {
         value: "$4.36",
         label: "Blended cost / conversation",
         sublabel: "Total spend ÷ conversations",
       },
-      { value: "64,165", label: "Meta impressions", sublabel: "32,040 reach" },
+      { value: "64,205", label: "Meta impressions", sublabel: "3 campaigns" },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "liberty-farwaniya",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "lava",
+    logo: "lava.webp",
     sector: "medical",
     market: "Kuwait",
     name: "Lava Dental Clinic",
@@ -208,11 +225,14 @@ export const clients: ClientCase[] = [
       },
       { value: "147,979", label: "Meta impressions", sublabel: "52,860 reach" },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "lava",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "cbs",
+    logo: "cbs.webp",
     sector: "medical",
     market: "Kuwait",
     name: "CBS ABA Center",
@@ -234,11 +254,14 @@ export const clients: ClientCase[] = [
       },
       { value: "24,381", label: "Meta impressions", sublabel: "8,249 reach" },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "cbs",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "iqan",
+    logo: "iqan.webp",
     sector: "legal",
     market: "Kuwait",
     name: "Iqan Legal Consulting",
@@ -249,9 +272,9 @@ export const clients: ClientCase[] = [
       "Meta: Sep 1 – Dec 29, 2026 · TikTok: account total through Dec 29, 2026",
     metrics: [
       {
-        value: "108,765",
+        value: "109,007",
         label: "Meta impressions",
-        sublabel: "58,055 reach · $361.52 spend",
+        sublabel: "58,055 reach · $362.34 spend",
       },
       {
         value: "209,213",
@@ -264,11 +287,14 @@ export const clients: ClientCase[] = [
         sublabel: "$0.11 average per follow",
       },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "iqan",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "silaw",
+    logo: "silaw.webp",
     sector: "legal",
     market: "Kuwait",
     name: "SILAW",
@@ -285,6 +311,7 @@ export const clients: ClientCase[] = [
   },
   {
     id: "atheen",
+    logo: "atheen.webp",
     sector: "retail",
     market: "Kuwait",
     name: "Atheen Perfumes",
@@ -306,11 +333,14 @@ export const clients: ClientCase[] = [
       },
       { value: "15,508", label: "Meta impressions", sublabel: "2 campaigns" },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "atheen",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "tfrd",
+    logo: "tfrd.webp",
     sector: "retail",
     market: "Kuwait",
     name: "TF|RD Abaya — تفرّد",
@@ -377,6 +407,7 @@ export const clients: ClientCase[] = [
   },
   {
     id: "melectric",
+    logo: "melectric.webp",
     sector: "retail",
     market: "Saudi",
     name: "Melectric KSA",
@@ -397,6 +428,7 @@ export const clients: ClientCase[] = [
   },
   {
     id: "dorea",
+    logo: "dorea.webp",
     sector: "retail",
     market: "Saudi",
     name: "Dorea Perfumes",
@@ -417,6 +449,7 @@ export const clients: ClientCase[] = [
   },
   {
     id: "alsoroor",
+    logo: "alsoroor.webp",
     sector: "contracting",
     market: "Egypt",
     name: "Mohamed Sorour Building Materials",
@@ -437,11 +470,14 @@ export const clients: ClientCase[] = [
       },
       { value: "802", label: "Page likes", sublabel: "50,182 impressions" },
     ],
-    evidenceCount: 0,
+    evidenceCount: 1,
     prefix: "alsoroor",
+    extension: "webp",
+    evidenceLabels: ["Meta Ads Manager — campaigns"],
   },
   {
     id: "greenslim",
+    logo: "greenslim.webp",
     sector: "retail",
     market: "Egypt",
     name: "Green Slim Store",
@@ -458,6 +494,7 @@ export const clients: ClientCase[] = [
   },
   {
     id: "summer",
+    logo: "summer.webp",
     view: "summer",
     sector: "events",
     market: "Saudi",
@@ -578,7 +615,7 @@ export const clients: ClientCase[] = [
         sublabel: "Sep 3–30 · paid + organic",
       },
     ],
-    evidenceCount: 4,
+    evidenceCount: 5,
     prefix: "houssam-native",
     extension: "webp",
     evidenceLabels: [
@@ -586,10 +623,12 @@ export const clients: ClientCase[] = [
       "Meta Ads Manager — engagement and clicks",
       "Meta Ads Manager — video metrics",
       "Meta Ads Manager — views and reach",
+      "Meta Ads Manager — campaigns, Sep 1 – Dec 29",
     ],
   },
   {
     id: "artwooden",
+    logo: "artwooden.webp",
     sector: "contracting",
     conversations: 568,
     latest: {
@@ -638,7 +677,7 @@ export const clients: ClientCase[] = [
         sublabel: "$60 TikTok spend",
       },
     ],
-    evidenceCount: 4,
+    evidenceCount: 5,
     prefix: "artwooden-native",
     extension: "webp",
     evidenceLabels: [
@@ -646,6 +685,7 @@ export const clients: ClientCase[] = [
       "Meta Ads Manager — ads",
       "TikTok Ads Manager — campaigns",
       "TikTok Ads Manager — engagement and follows",
+      "Meta Ads Manager — campaigns, Sep 1 – Dec 29",
     ],
   },
   {
@@ -658,7 +698,7 @@ export const clients: ClientCase[] = [
         {
           value: "1,211",
           label: "Messaging conversations",
-          sublabel: "$3,988.35 total account spend",
+          sublabel: "$3,991.19 total account spend",
         },
         {
           value: "$3.29",
@@ -666,7 +706,7 @@ export const clients: ClientCase[] = [
           sublabel: "Total spend ÷ conversations",
         },
         {
-          value: "340,101",
+          value: "340,258",
           label: "Meta impressions",
           sublabel: "109,160 reach",
         },
@@ -699,7 +739,7 @@ export const clients: ClientCase[] = [
         sublabel: "24 conversations · ad-level result",
       },
     ],
-    evidenceCount: 6,
+    evidenceCount: 7,
     prefix: "alqibla-native",
     extension: "webp",
     evidenceLabels: [
@@ -709,6 +749,7 @@ export const clients: ClientCase[] = [
       "TikTok Ads Manager — campaigns",
       "TikTok Ads Manager — video metrics",
       "TikTok Ads Manager — engagement",
+      "Meta Ads Manager — campaigns, Sep 1 – Dec 29",
     ],
   },
   {
@@ -805,7 +846,7 @@ export const clients: ClientCase[] = [
         sublabel: "$115 TikTok spend",
       },
     ],
-    evidenceCount: 6,
+    evidenceCount: 7,
     prefix: "to-glow-native",
     extension: "webp",
     evidenceLabels: [
@@ -815,6 +856,7 @@ export const clients: ClientCase[] = [
       "TikTok Ads Manager — campaigns",
       "TikTok Ads Manager — video metrics",
       "TikTok Ads Manager — paid follows",
+      "Meta Ads Manager — campaigns, Sep 1 – Dec 29",
     ],
   },
   {
@@ -879,6 +921,7 @@ export const clients: ClientCase[] = [
   },
   {
     id: "ibrahim",
+    logo: "ibrahim.webp",
     sector: "food",
     market: "Egypt",
     name: "Ibrahim Hammad Butchery",
@@ -904,3 +947,29 @@ export const clients: ClientCase[] = [
     prefix: "ibrahim-hammad",
   },
 ];
+
+/** Shown first, strongest results at the top. */
+const featured = [
+  "opera",
+  "summer",
+  "homz",
+  "cedar",
+  "alqibla",
+  "noir",
+  "solis",
+  "glowy",
+];
+/** Campaigns that just launched and have no results to show yet. */
+const launching = ["silaw", "tfrd"];
+
+const rank = (client: ClientCase) => {
+  const position = featured.indexOf(client.id);
+  if (position >= 0) return position;
+  return featured.length + (launching.includes(client.id) ? 1 : 0);
+};
+
+/** Featured, then by conversations, then the order above; launches last. */
+export const clients = [...allClients].sort(
+  (a, b) =>
+    rank(a) - rank(b) || (b.conversations ?? 0) - (a.conversations ?? 0)
+);

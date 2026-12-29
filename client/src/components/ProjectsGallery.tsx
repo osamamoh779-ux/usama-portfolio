@@ -11,6 +11,7 @@ import {
   type Sector,
 } from "@/data/clients";
 import CaseStudyDetail, { MetricGrid } from "./CaseStudyDetail";
+import ClientLogo from "./ClientLogo";
 import SummerFunProject from "./SummerFunProject";
 import HOMZEventsProject from "./HOMZEventsProject";
 import FashionCampaigns from "./FashionCampaigns";
@@ -168,6 +169,7 @@ export default function ProjectsGallery() {
                     : "glass-card hover:border-[oklch(0.72_0.16_200)]/40"
                 }`}
               >
+                <ClientLogo client={client} className="w-14 h-14 mb-3" />
                 <span className="text-xs text-[oklch(0.72_0.16_200)]">
                   {client.market}
                 </span>

@@ -91,6 +91,10 @@
     @apply bg-background text-foreground;
     font-family: 'Cairo', sans-serif;
   }
+  /* Off-screen entrance animations must not widen the page */
+  #root {
+    overflow-x: clip;
+  }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
