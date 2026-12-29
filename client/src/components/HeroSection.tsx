@@ -10,7 +10,7 @@ export default function HeroSection() {
       {/* Background */}
       <div className="absolute inset-0">
         <img
-          src={"https://raw.githubusercontent.com/osamamoh779-ux/usama-portfolio/main/client/public/assets/hero-bg_3836471f.png"}
+          src={`${import.meta.env.BASE_URL}assets/hero-bg_3836471f.png`}
           alt=""
           className="w-full h-full object-cover opacity-40"
         />
@@ -30,7 +30,7 @@ export default function HeroSection() {
         >
           {/* Logo */}
           <img
-            src={"https://raw.githubusercontent.com/osamamoh779-ux/usama-portfolio/main/client/public/assets/logo-um_dee3d394.png"}
+            src={`${import.meta.env.BASE_URL}assets/logo-um_dee3d394.png`}
             alt="UM Logo"
             className="w-20 h-20 mx-auto mb-6 opacity-90"
           />
@@ -65,13 +65,30 @@ export default function HeroSection() {
           Media Buyer | Digital Marketing Specialist
           <br />
           <span className="text-[oklch(0.72_0.16_200)]">
-            Saudi, Kuwait & GCC Market
+            Kuwait, Saudi, GCC & Egypt
           </span>
         </motion.p>
 
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href="#projects"
+            className="px-6 py-3 rounded-xl font-semibold bg-[oklch(0.72_0.16_200)] text-black hover:opacity-90 transition-opacity"
+          >
+            See results
+          </a>
+          <a
+            href="https://wa.me/201013535608"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-3 rounded-xl font-semibold border border-[oklch(0.78_0.13_85)]/60 text-[oklch(0.85_0.12_85)] hover:bg-white/5 transition-colors"
+          >
+            WhatsApp
+          </a>
+        </div>
+
         {/* Scroll indicator */}
         <motion.div
-          className="mt-16 flex flex-col items-center gap-2"
+          className="mt-10 flex flex-col items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1 }}

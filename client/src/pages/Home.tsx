@@ -5,6 +5,7 @@
  */
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import StatsStrip from "@/components/StatsStrip";
 import AboutSection from "@/components/AboutSection";
 import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
@@ -20,17 +21,18 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <HeroSection />
+      <StatsStrip />
+      <div id="projects">
+        <ProjectsGallery />
+      </div>
+      <div id="services">
+        <ServicesSection />
+      </div>
       <div id="about">
         <AboutSection />
       </div>
       <div id="skills">
         <SkillsSection />
-      </div>
-      <div id="services">
-        <ServicesSection />
-      </div>
-      <div id="projects">
-        <ProjectsGallery />
       </div>
       <div id="experience">
         <ExperienceSection />
