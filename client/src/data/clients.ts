@@ -528,6 +528,7 @@ const allClients: ClientCase[] = [
   },
   {
     id: "homz",
+    logo: "homz.webp",
     view: "homz",
     sector: "events",
     market: "Egypt",
@@ -567,6 +568,7 @@ const allClients: ClientCase[] = [
   },
   {
     id: "houssam",
+    logo: "houssam.webp",
     sector: "medical",
     conversations: 147,
     latest: {
@@ -861,6 +863,7 @@ const allClients: ClientCase[] = [
   },
   {
     id: "asmaa",
+    logo: "asmaa.webp",
     sector: "medical",
     market: "Kuwait",
     name: "Dr Asmaa",
@@ -881,6 +884,7 @@ const allClients: ClientCase[] = [
   },
   {
     id: "nova",
+    logo: "nova.webp",
     sector: "medical",
     market: "Kuwait",
     name: "Nova Med",
@@ -901,6 +905,7 @@ const allClients: ClientCase[] = [
   },
   {
     id: "lama",
+    logo: "lama.webp",
     sector: "medical",
     market: "Kuwait",
     name: "Dr Lama",
@@ -949,15 +954,15 @@ const allClients: ClientCase[] = [
 ];
 
 /** Shown first, strongest results at the top. */
-const featured = [
+export const featured = [
   "opera",
+  "cedar",
   "summer",
   "homz",
-  "cedar",
   "alqibla",
-  "noir",
   "solis",
-  "glowy",
+  "artwooden",
+  "glow",
 ];
 /** Campaigns that just launched and have no results to show yet. */
 const launching = ["silaw", "tfrd"];
